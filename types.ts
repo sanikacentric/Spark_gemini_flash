@@ -43,10 +43,26 @@ export interface JoyUIBlock {
   audio_hint: AudioHint;
 }
 
+export interface CompanionUIBlock {
+  avatar_style: "realistic" | "cartoon" | "soft_human";
+  avatar_emotion: "calm" | "empathetic" | "encouraging" | "happy";
+  voice_style: "slow" | "gentle" | "warm";
+  celebration: CelebrationConfig;
+  stickers: string[];
+  theme_colors: string[];
+  audio_hint: {
+    trigger: boolean;
+    style: string;
+    note?: string;
+  };
+}
+
 export interface Message {
   role: 'user' | 'assistant';
   content: string;
-  images?: string[]; // Array of base64 image strings
+  images?: string[]; 
   uiBlock?: JoyUIBlock;
+  companionUIBlock?: CompanionUIBlock;
   timestamp: number;
+  sources?: { uri: string; title: string }[];
 }
